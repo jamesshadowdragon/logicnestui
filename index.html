@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logicnest — Roblox UI Designer</title>
+<meta name="description" content="Logicnest — Roblox UI Designer and Developer.">
+<style>
+:root{
+  --bg:#050505;
+  --panel:#0b0b0b;
+  --panel2:#111;
+  --line:#242424;
+  --text:#f5f5f5;
+  --muted:#999;
+  --soft:#d9d9d9;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,255,255,.055),transparent 28%),
+    radial-gradient(circle at 85% 70%,rgba(255,255,255,.035),transparent 30%);
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+nav{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);
+  width:min(1180px,92%);height:68px;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;border:1px solid var(--line);border-radius:18px;
+  background:rgba(8,8,8,.82);backdrop-filter:blur(18px);
+}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:20px}
+.logo span{color:#888;font-weight:500}
+.navlinks{display:flex;gap:28px;color:#aaa;font-size:14px}
+.navlinks a{transition:.2s}
+.navlinks a:hover,.navlinks a.active{color:#fff}
+.navlinks a.active:after{content:"";display:block;height:2px;background:#fff;margin-top:7px}
+.navsocial{display:flex;gap:8px}
+.iconbtn{
+  width:38px;height:38px;border:1px solid #282828;border-radius:11px;
+  display:grid;place-items:center;font-weight:800;background:#111;
+}
+.hero{padding:180px 0 85px}
+.heroGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.eyebrow{text-transform:uppercase;color:#aaa;font-size:12px;letter-spacing:.18em;margin-bottom:18px}
+h1{font-size:clamp(50px,7vw,88px);line-height:.9;letter-spacing:-.065em}
+h1 em{font-style:normal;color:#777}
+.hero p{color:#999;line-height:1.7;max-width:510px;margin:26px 0}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:13px 19px;border-radius:10px;border:1px solid #333;font-weight:800;font-size:14px;
+  transition:.2s;display:inline-flex;align-items:center;gap:8px
+}
+.btn.primary{background:#fff;color:#000;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.heroImage{
+  border:1px solid #292929;border-radius:20px;padding:10px;background:#0b0b0b;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)
+}
+.heroImage img{width:100%;display:block;border-radius:13px;max-height:510px;object-fit:cover}
+.section{padding:70px 0}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}
+.sectionHead h2{font-size:36px;letter-spacing:-.04em}
+.sectionHead p{color:#777;font-size:14px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  border:1px solid var(--line);background:linear-gradient(145deg,#0d0d0d,#080808);
+  border-radius:18px;overflow:hidden;transition:.25s;cursor:pointer
+}
+.card:hover{transform:translateY(-5px);border-color:#444}
+.cardImage{aspect-ratio:16/10;overflow:hidden;background:#111}
+.cardImage img{width:100%;height:100%;object-fit:cover;display:block;transition:.35s}
+.card:hover .cardImage img{transform:scale(1.025)}
+.cardBody{padding:19px}
+.cardBody h3{font-size:20px;letter-spacing:-.02em}
+.cardBody p{color:#888;font-size:14px;line-height:1.6;margin:8px 0 14px}
+.tag{
+  display:inline-block;border:1px solid #303030;border-radius:7px;padding:5px 8px;
+  color:#aaa;font-size:11px;text-transform:uppercase;letter-spacing:.08em
+}
+.aboutGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid var(--line);border-radius:18px;background:#0a0a0a;padding:28px}
+.panel h3{font-size:20px;margin-bottom:14px}
+.panel p{color:#999;line-height:1.75}
+.skills{margin-top:22px;display:grid;gap:15px}
+.skillTop{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#ccc}
+.bar{height:5px;background:#222;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contactBox{border:1px solid var(--line);border-radius:18px;padding:26px;background:#0a0a0a}
+.contactBox small{color:#666;text-transform:uppercase;letter-spacing:.12em}
+.contactBox strong{display:block;font-size:22px;margin-top:8px}
+footer{padding:45px 0;color:#555;text-align:center;font-size:13px;border-top:1px solid #151515}
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(14px);
+  z-index:100;display:none;align-items:center;justify-content:center;padding:25px
+}
+.modal.open{display:flex}
+.modalInner{width:min(1000px,100%);max-height:90vh;overflow:auto;border:1px solid #333;background:#090909;border-radius:20px;padding:18px}
+.modalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.close{border:1px solid #333;background:#111;color:#fff;border-radius:9px;width:38px;height:38px;cursor:pointer}
+.modalImg{width:100%;max-height:65vh;object-fit:contain;border-radius:12px;background:#050505}
+.modalText{padding:18px 4px 5px}
+.modalText p{color:#999;line-height:1.7;margin-top:7px}
+@media(max-width:800px){
+  .navlinks{display:none}
+  .hero{padding-top:130px}
+  .heroGrid,.aboutGrid,.contact{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
+  .heroImage{margin-top:15px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo">LOGICNEST <span>/ UI</span></a>
+  <div class="navlinks">
+    <a class="active" href="#home">Home</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="navsocial">
+    <a class="iconbtn" href="https://discord.com" target="_blank" aria-label="Discord">D</a>
+    <a class="iconbtn" href="https://www.roblox.com" target="_blank" aria-label="Roblox">R</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero container" id="home">
+  <div class="heroGrid">
+    <div>
+      <div class="eyebrow">Roblox UI Designer & Developer</div>
+      <h1>INTERFACES<br>THAT <em>PLAY.</em></h1>
+      <p>I create bold, polished and engaging Roblox interfaces designed to feel like a real part of the game — from shops and upgrade systems to complete gameplay UI.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#work">View my work →</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="heroImage">
+      <img src="assets/shop.png" alt="Roblox Shop UI">
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="work">
+  <div class="sectionHead">
+    <div>
+      <h2>Selected Work</h2>
+      <p>Roblox interfaces designed by Logicnest.</p>
+    </div>
+  </div>
+  <div class="projects">
+    <article class="card" data-project="shop">
+      <div class="cardImage"><img src="assets/shop.png" alt="Shop UI"></div>
+      <div class="cardBody"><h3>Shop — Packs & Items</h3><p>Colorful in-game shop interface with vehicles, currency and premium packs.</p><span class="tag">Shop UI</span></div>
+    </article>
+    <article class="card" data-project="lava">
+      <div class="cardImage"><img src="assets/lava-rise-shop.png" alt="Lava Rise shop"></div>
+      <div class="cardBody"><h3>Lava Rise — Shop</h3><p>Compact purchase interface focused on currency and progression.</p><span class="tag">Game UI</span></div>
+    </article>
+    <article class="card" data-project="gears">
+      <div class="cardImage"><img src="assets/gears.png" alt="Gears UI"></div>
+      <div class="cardBody"><h3>Gears — Items</h3><p>Item shop UI for movement boosts, gloves and gameplay abilities.</p><span class="tag">Item Shop</span></div>
+    </article>
+    <article class="card" data-project="carry">
+      <div class="cardImage"><img src="assets/carry.png" alt="Carry UI"></div>
+      <div class="cardBody"><h3>Carry — Upgrade</h3><p>Simple progression interface for increasing the player's carry capacity.</p><span class="tag">Upgrade UI</span></div>
+    </article>
+    <article class="card" data-project="speed">
+      <div class="cardImage"><img src="assets/speed.png" alt="Speed UI"></div>
+      <div class="cardBody"><h3>Speed — Upgrade Shop</h3><p>Speed upgrade system with multiple levels, currency and Robux options.</p><span class="tag">Upgrade UI</span></div>
+    </article>
+    <article class="card" style="cursor:default">
+      <div class="cardImage" style="display:grid;place-items:center;color:#555;font-size:52px">+</div>
+      <div class="cardBody"><h3>More Projects</h3><p>More Roblox UI work coming soon.</p><span class="tag">Stay tuned</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="section container" id="about">
+  <div class="aboutGrid">
+    <div class="panel">
+      <h3>About Logicnest</h3>
+      <p>I'm Logicnest, a Roblox UI designer and developer. I focus on creating clean, readable and game-ready interfaces that fit the style of the experience instead of feeling like an afterthought.</p>
+      <p style="margin-top:12px">My Discord username is <strong style="color:#fff">voidlure</strong>.</p>
+    </div>
+    <div class="panel" id="skills">
+      <h3>Skills</h3>
+      <div class="skills">
+        <div><div class="skillTop"><span>Roblox UI / UX</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+        <div><div class="skillTop"><span>Roblox Studio</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div><div class="skillTop"><span>Lua / Luau</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div><div class="skillTop"><span>UI Design</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="contact">
+  <div class="sectionHead"><div><h2>Let's work together.</h2><p>Have a Roblox project that needs a UI?</p></div></div>
+  <div class="contact">
+    <a class="contactBox" href="https://discord.com" target="_blank"><small>Discord</small><strong>voidlure</strong></a>
+    <a class="contactBox" href="https://www.roblox.com" target="_blank"><small>Roblox</small><strong>Logicnest</strong></a>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Logicnest. All rights reserved.</footer>
+
+<div class="modal" id="modal">
+  <div class="modalInner">
+    <div class="modalTop"><strong id="modalTitle">Project</strong><button class="close" id="close">×</button></div>
+    <img class="modalImg" id="modalImg" src="" alt="">
+    <div class="modalText"><p id="modalDesc"></p></div>
+  </div>
+</div>
+
+<script>
+const projects={
+ shop:["Shop — Packs & Items","assets/shop.png","A colorful Roblox shop interface built around vehicle purchases, currency bundles and premium packs."],
+ lava:["Lava Rise — Shop","assets/lava-rise-shop.png","A compact shop experience designed around simple progression and currency purchases."],
+ gears:["Gears — Items","assets/gears.png","A gear shop interface with item states, prices and readable upgrade information."],
+ carry:["Carry — Upgrade","assets/carry.png","A clean upgrade interface for increasing carry capacity with clear max and sold-out states."],
+ speed:["Speed — Upgrade Shop","assets/speed.png","A speed progression UI showing level changes, cash prices and Robux purchase options."]
+};
+const modal=document.getElementById("modal");
+document.querySelectorAll(".card[data-project]").forEach(card=>{
+ card.addEventListener("click",()=>{
+   const p=projects[card.dataset.project];
+   document.getElementById("modalTitle").textContent=p[0];
+   document.getElementById("modalImg").src=p[1];
+   document.getElementById("modalDesc").textContent=p[2];
+   modal.classList.add("open");
+ });
+});
+document.getElementById("close").onclick=()=>modal.classList.remove("open");
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open")});
+</script>
+</body>
+</html>
